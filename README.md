@@ -16,6 +16,8 @@ Then start the app:
 npm start
 ```
 
+To view a different GitHub profile, update the `username` value in `src/app/core/services/user.service.ts` (default: `shreeramk`).
+
 ## Development server
 
 To start a local development server, run:
