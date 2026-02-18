@@ -1,0 +1,17 @@
+<section class="repositories-section" aria-label="Repositories tab content">
+	<h2 class="section-title">Popular repositories</h2>
+
+	@if (vm$ | async; as vm) {
+		@if (vm.loading) {
+			<div class="state state-loading">Loading repositories...</div>
+		} @else if (vm.error) {
+			<div class="state state-error">{{ vm.error }}</div>
+		} @else {
+			<div class="repo-grid">
+				@for (repository of vm.repositories; track repository.name) {
+					<app-repository-card [repository]="repository"></app-repository-card>
+				}
+			</div>
+		}
+	}
+</section>

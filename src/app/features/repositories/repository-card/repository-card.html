@@ -1,0 +1,19 @@
+<article class="repo-card">
+  <div class="repo-head">
+    <h3 class="repo-name">{{ repository.name }}</h3>
+    <span class="visibility">Public</span>
+  </div>
+
+  <p class="repo-source">Forked from <span>{{ repository.source }}</span></p>
+
+  <p class="repo-description">{{ repository.description }}</p>
+
+  <div class="repo-meta">
+    <span class="lang">
+      <span class="lang-dot" [style.background-color]="repository.languageColor"></span>
+      {{ repository.language }}
+    </span>
+    <span class="stat">★ {{ repository.stars }}</span>
+    <span class="stat">⑂ {{ repository.forks }}</span>
+  </div>
+</article>

@@ -1,0 +1,69 @@
+@if (vm$ | async; as vm) {
+	<article class="sidebar-card">
+		@if (vm.loading) {
+			<div class="state state-loading" role="status" aria-live="polite">Loading profile...</div>
+		} @else if (vm.error) {
+			<div class="state state-error" role="alert">{{ vm.error }}</div>
+		} @else if (vm.user; as user) {
+			<img
+				class="avatar"
+				[src]="user.avatar_url"
+				[alt]="user.login + ' avatar'"
+				width="296"
+				height="296"
+			/>
+
+			<h1 class="name">{{ user.name || 'Name not available' }}</h1>
+			<p class="username">{{ user.login }}</p>
+
+			<button class="edit-btn" type="button">Edit profile</button>
+
+			<p class="bio">{{ user.bio || 'No bio available.' }}</p>
+
+			<div class="follow-stats">
+				<span><strong>{{ user.followers }}</strong> followers</span>
+				<span>·</span>
+				<span><strong>{{ user.following }}</strong> following</span>
+			</div>
+
+			<ul class="meta-list">
+				<li>🏢 {{ user.company || 'Not specified' }}</li>
+				<li>📍 {{ user.location || 'Not specified' }}</li>
+				<li>✉️ {{ user.email || 'Not public' }}</li>
+				<li>🔗 {{ user.html_url }}</li>
+			</ul>
+
+			<section class="side-section">
+				<h2>Achievements</h2>
+				@if (vm.loading) {
+					<div class="badge-row">
+						<span class="badge">Loading...</span>
+					</div>
+				} @else if (vm.achievements.length === 0) {
+					<div class="badge-row">
+						<span class="badge" title="No achievements yet">-</span>
+					</div>
+				} @else {
+					<div class="badge-row">
+						@for (achievement of vm.achievements; track achievement.name) {
+							<span class="badge" [title]="achievement.name">{{ achievement.emoji }}</span>
+						}
+					</div>
+				}
+			</section>
+
+			<section class="side-section">
+				<h2>Organizations</h2>
+				@if (vm.organizationsLoading) {
+					<div class="org">Loading...</div>
+				} @else if (vm.organizations.length === 0) {
+					<div class="org">No organizations</div>
+				} @else {
+					@for (org of vm.organizations; track org.id) {
+						<div class="org">@{{ org.login }}</div>
+					}
+				}
+			</section>
+		}
+	</article>
+}

@@ -1,0 +1,63 @@
+<header class="topbar">
+	<div class="topbar-inner">
+		<div class="left-section">
+			<div class="brand">
+				<svg class="logo" width="32" height="32" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+					<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+				</svg>
+				<span class="username">{{ username }}</span>
+			</div>
+
+			<nav class="nav-links">
+				<a routerLink="/overview" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: false }" class="nav-link">Overview</a>
+				<a routerLink="/repositories" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+					Repositories
+					@if (reposCount$ | async; as count) {
+						@if (count > 0) {
+							<span class="nav-count">{{ count }}</span>
+						}
+					}
+				</a>
+				<a routerLink="/projects" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">Projects</a>
+				<a routerLink="/packages" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+					Packages
+					<span class="nav-count">5</span>
+				</a>
+				<a routerLink="/stars" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+					Stars
+					<span class="nav-count">6</span>
+				</a>
+			</nav>
+		</div>
+
+		<div class="center-section">
+			<div class="search-wrapper">
+				<svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+					<path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/>
+				</svg>
+				<input class="search" type="text" placeholder="Type to search" aria-label="Search" />
+			</div>
+		</div>
+
+		<div class="right-section">
+			<button class="icon-btn" type="button" aria-label="Create new">
+				<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+					<path d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"/>
+				</svg>
+			</button>
+			<button class="icon-btn" type="button" aria-label="Notifications">
+				<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+					<path d="M8 16a2 2 0 0 0 1.985-1.75c.017-.137-.097-.25-.235-.25h-3.5c-.138 0-.252.113-.235.25A2 2 0 0 0 8 16Z"/>
+					<path d="M8 1.5A4.5 4.5 0 0 0 3.5 6v2.947c0 .346-.102.683-.294.97l-1.703 2.556a.018.018 0 0 0-.003.01l.001.006c0 .002.002.004.004.006a.017.017 0 0 0 .006.004l.007.001h10.964l.007-.001a.016.016 0 0 0 .006-.004.016.016 0 0 0 .004-.006l.001-.007a.017.017 0 0 0-.003-.01l-1.703-2.556a1.75 1.75 0 0 1-.294-.97V6A4.5 4.5 0 0 0 8 1.5Z"/>
+				</svg>
+			</button>
+			@if (vm$ | async; as vm) {
+				@if (vm.user) {
+					<img class="avatar" [src]="vm.user.avatar_url" [alt]="vm.username + ' avatar'" width="20" height="20" />
+				} @else {
+					<div class="avatar-placeholder"></div>
+				}
+			}
+		</div>
+	</div>
+</header>

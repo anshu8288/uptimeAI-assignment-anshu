@@ -1,0 +1,146 @@
+.sidebar-card {
+	background: #ffffff;
+	border: 1px solid #d0d7de;
+	border-radius: 6px;
+	padding: 16px;
+}
+
+.avatar {
+	width: 100%;
+	height: auto;
+	border-radius: 50%;
+	border: 1px solid #d0d7de;
+	display: block;
+}
+
+.name {
+	margin: 16px 0 0;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.25;
+	color: #24292f;
+}
+
+.username {
+	margin: 0 0 16px;
+	font-size: 20px;
+	font-weight: 300;
+	color: #656d76;
+	line-height: 1.5;
+}
+
+.edit-btn {
+	margin-top: 0;
+	width: 100%;
+	border: 1px solid #d0d7de;
+	border-radius: 6px;
+	background: #f6f8fa;
+	color: #24292f;
+	padding: 5px 16px;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.edit-btn:hover {
+	background: #f3f4f6;
+	border-color: #d0d7de;
+}
+
+.bio {
+	margin: 16px 0 0;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #24292f;
+}
+
+.follow-stats {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	color: #57606a;
+	margin-bottom: 16px;
+}
+
+.meta-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 14px;
+	color: #57606a;
+	line-height: 1.5;
+}
+
+.side-section {
+	margin-top: 18px;
+	padding-top: 14px;
+	border-top: 1px solid #d8dee4;
+}
+
+.side-section h2 {
+	margin: 0 0 8px;
+	font-size: 16px;
+	font-weight: 600;
+	color: #24292f;
+	line-height: 1.5;
+}
+
+.badge-row {
+	display: flex;
+	gap: 10px;
+}
+
+.badge {
+	width: 34px;
+	height: 34px;
+	border-radius: 999px;
+	background: #f6f8fa;
+	border: 1px solid #d0d7de;
+	display: grid;
+	place-items: center;
+}
+
+.org {
+	font-size: 14px;
+	color: #0969da;
+	margin-bottom: 4px;
+	line-height: 1.5;
+}
+
+.org:last-child {
+	margin-bottom: 0;
+}
+
+.state {
+	border: 1px solid #d0d7de;
+	border-radius: 8px;
+	padding: 12px;
+	font-size: 14px;
+}
+
+.state-loading {
+	background: #f6f8fa;
+	color: #57606a;
+}
+
+.state-error {
+	background: #ffebe9;
+	border-color: #ff8182;
+	color: #cf222e;
+}
+
+@media (max-width: 960px) {
+	.sidebar-card {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.avatar {
+		max-width: 220px;
+	}
+}

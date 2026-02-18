@@ -1,0 +1,9 @@
+<section class="content-card">
+	<section class="tab-panel">
+		<router-outlet #outlet="outlet"></router-outlet>
+	</section>
+</section>
+
+@if (outlet.activatedRouteData['showContributions'] !== false) {
+	<app-contributions></app-contributions>
+}
